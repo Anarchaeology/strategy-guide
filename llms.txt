@@ -1,0 +1,27 @@
+# Strategy Guide
+
+> Sybex's official Anarchy Online strategy guide from 2001 (Chris W. McCubbin, ISBN 0-7821-2993-5): all 258 pages as
+> pictures, with the text read from them by OCR. A section of Anarchaeology, an Anarchy Online archive.
+
+The book describes the game as it was around its launch in June 2001: breeds, professions and skills, strategy, nano
+formulas, weapons, armor and implants, monsters, missions, and maps of the regions and cities. It is a printed source
+of its time, so later patches changed much of what it says.
+
+## Addresses
+
+A page's address uses the number the book prints on it: https://anarchaeology.github.io/strategy-guide/#p29 is the page
+numbered 29. The six pages after the front cover are `#pi` to `#pvi`, and the covers are `#front-cover` and
+`#back-cover`. Adding a search before the page, `?q=agility#p29`, opens the page with those words marked on it. Cite a
+page by this address.
+
+## Data
+
+- [search.json](https://anarchaeology.github.io/strategy-guide/search.json): the whole text, `{"pages": [[line, ...], ...]}`, one list of lines per picture in book order. Counting from 0: entry 0 is the front cover, entries 1 to 6 are pages i to vi, entry N is the page numbered N (7 to 256), and entry 257, the last, is the back cover. Read this rather than the pictures.
+- `words/001.json` to `words/258.json`: one picture's words with each word's box, `{"lines": [[[word, x, y, w, h], ...], ...]}`, in ten-thousandths of the page's width and height. The files count from 1, so picture 030 is page 29 (entry 29 of search.json).
+- `pages/001.jpg` to `pages/258.jpg`: the pictures, 200 DPI greyscale, the two covers in colour.
+- The book's table of contents, with the page each heading is on, is the list `#contents` in the page itself. The text of the book's own contents pages (iii to v) is that list too, not OCR: they read too badly.
+
+## Cautions
+
+- The text is OCR. Prose is nearly exact. In tables some names on shaded rows are garbled, a decimal point is sometimes lost ("2.1 s" read as "21s"), and a table's cells come as one line per row with no column marks. Words that are part of a picture, such as map labels, are mostly missing. Check a number against the picture before relying on it.
+- The book is out of print and belongs to its publisher (Sybex, now part of Wiley) and to Funcom. Quote what you need and point to the page; don't republish it.

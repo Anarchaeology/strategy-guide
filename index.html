@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Guide - Anarchaeology</title>
+<meta name="description" content="Sybex's official strategy guide from 2001, written by Chris W. McCubbin.">
+<link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">
+<link rel="apple-touch-icon" href="https://anarchaeology.github.io/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anarchaeology">
+<meta property="og:title" content="Strategy Guide">
+<meta property="og:description" content="Sybex's official strategy guide from 2001, written by Chris W. McCubbin.">
+<meta property="og:image" content="https://anarchaeology.github.io/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#c46a2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="guide.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="For AI agents: how to read and cite the book">
+</head>
+<body>
+<script>document.body.dataset.toc = matchMedia('(min-width: 900px)').matches ? 'open' : 'closed';</script>
+<header class="top">
+  <div class="wrap masthead">
+    <a class="mark" href="/" aria-label="Anarchaeology, the front page"><img src="/logo.png" alt="" width="64" height="64"></a>
+    <h1><span class="trail"><a href="/">Anarchaeology</a> <span class="sep">/</span></span> Strategy Guide</h1>
+    <p class="lede">Sybex's official strategy guide from 2001, written by Chris W. McCubbin.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <button class="btn icon" id="toc-btn" type="button" aria-controls="toc" aria-expanded="true" aria-label="Hide sidebar" title="Hide sidebar">
+      <svg class="i-side" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="2.25" y="3.25" width="15.5" height="13.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.75 3.25v13.5" stroke="currentColor" stroke-width="1.5"/><rect class="pane" x="3.9" y="4.9" width="2.6" height="10.2" rx="0.9" fill="currentColor"/></svg>
+      <svg class="i-list" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5.5h1.2M7.2 5.5H17M3 10h1.2M7.2 10H17M3 14.5h1.2M7.2 14.5H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <button class="btn icon" id="search-btn" type="button" aria-controls="toc" aria-label="Search the book" title="Search the book">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.5 12.5 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <label class="goto"><span class="word">Page</span>
+      <input id="goto" type="text" value="" autocomplete="off" spellcheck="false" aria-label="Page">
+      <span>of 256</span></label>
+    <button class="btn" id="prev" type="button" aria-label="Previous page">&lsaquo;</button>
+    <button class="btn" id="next" type="button" aria-label="Next page">&rsaquo;</button>
+  </div>
+</div>
+
+<div class="wrap reader">
+  <nav class="toc" id="toc" aria-label="Contents and search">
+    <div class="find">
+      <input id="search" type="search" placeholder="Search the book" autocomplete="off" spellcheck="false" aria-label="Search the book">
+      <p id="found" class="found" aria-live="polite" hidden></p>
+    </div>
+    <ol id="results" class="results" hidden></ol>
+    <ol id="contents">
+      <li class="l0"><a href="#pvi"><span>Introduction</span><span class="n">vi</span></a></li>
+      <li class="l0"><a href="#p7"><span>Section 1: Arrival</span><span class="n">7</span></a></li>
+      <li class="l1"><a href="#p9"><span>Chapter 1: Getting Started</span><span class="n">9</span></a></li>
+      <li class="l2"><a href="#p10"><span>The Conflict</span><span class="n">10</span></a></li>
+      <li class="l3"><a href="#p11"><span>OMNI-Tek</span><span class="n">11</span></a></li>
+      <li class="l3"><a href="#p12"><span>The Clans</span><span class="n">12</span></a></li>
+      <li class="l3"><a href="#p13"><span>Neutrals</span><span class="n">13</span></a></li>
+      <li class="l3"><a href="#p15"><span>Servers and Connections</span><span class="n">15</span></a></li>
+      <li class="l2"><a href="#p17"><span>What to Do First</span><span class="n">17</span></a></li>
+      <li class="l2"><a href="#p20"><span>What to Do Next</span><span class="n">20</span></a></li>
+      <li class="l2"><a href="#p22"><span>Using Your Action Bar</span><span class="n">22</span></a></li>
+      <li class="l3"><a href="#p23"><span>Organizing the Action Bar</span><span class="n">23</span></a></li>
+      <li class="l2"><a href="#p24"><span>In-Game Help</span><span class="n">24</span></a></li>
+      <li class="l1"><a href="#p27"><span>Chapter 2: Creating Your Character</span><span class="n">27</span></a></li>
+      <li class="l2"><a href="#p29"><span>Breed</span><span class="n">29</span></a></li>
+      <li class="l3"><a href="#p30"><span>Homo Solitus</span><span class="n">30</span></a></li>
+      <li class="l3"><a href="#p31"><span>Homo Atrox</span><span class="n">31</span></a></li>
+      <li class="l3"><a href="#p32"><span>Homo Nano</span><span class="n">32</span></a></li>
+      <li class="l3"><a href="#p33"><span>Homo Opifex</span><span class="n">33</span></a></li>
+      <li class="l2"><a href="#p34"><span>Profession</span><span class="n">34</span></a></li>
+      <li class="l3"><a href="#p36"><span>Starting Skill Values by Breed</span><span class="n">36</span></a></li>
+      <li class="l3"><a href="#p37"><span>Skill Cost Inflation</span><span class="n">37</span></a></li>
+      <li class="l3"><a href="#p38"><span>Adventurer</span><span class="n">38</span></a></li>
+      <li class="l3"><a href="#p40"><span>Agent</span><span class="n">40</span></a></li>
+      <li class="l3"><a href="#p42"><span>Bureaucrat</span><span class="n">42</span></a></li>
+      <li class="l3"><a href="#p44"><span>Doctor</span><span class="n">44</span></a></li>
+      <li class="l3"><a href="#p46"><span>Enforcer</span><span class="n">46</span></a></li>
+      <li class="l3"><a href="#p48"><span>Engineer</span><span class="n">48</span></a></li>
+      <li class="l3"><a href="#p50"><span>Fixer</span><span class="n">50</span></a></li>
+      <li class="l3"><a href="#p52"><span>Martial Artist</span><span class="n">52</span></a></li>
+      <li class="l3"><a href="#p54"><span>Meta-Physicist</span><span class="n">54</span></a></li>
+      <li class="l3"><a href="#p56"><span>Nano-Technician</span><span class="n">56</span></a></li>
+      <li class="l3"><a href="#p58"><span>Soldier</span><span class="n">58</span></a></li>
+      <li class="l3"><a href="#p60"><span>Trader</span><span class="n">60</span></a></li>
+      <li class="l2"><a href="#p62"><span>Skills</span><span class="n">62</span></a></li>
+      <li class="l3"><a href="#p62"><span>Abilities</span><span class="n">62</span></a></li>
+      <li class="l3"><a href="#p64"><span>Body Skills</span><span class="n">64</span></a></li>
+      <li class="l3"><a href="#p65"><span>Melee Skills</span><span class="n">65</span></a></li>
+      <li class="l3"><a href="#p66"><span>Miscellaneous Weapons Skills</span><span class="n">66</span></a></li>
+      <li class="l3"><a href="#p66"><span>Ranged Skills</span><span class="n">66</span></a></li>
+      <li class="l3"><a href="#p68"><span>Speed Skills</span><span class="n">68</span></a></li>
+      <li class="l3"><a href="#p69"><span>Protection Skills</span><span class="n">69</span></a></li>
+      <li class="l3"><a href="#p70"><span>Trade &amp; Repair Skills</span><span class="n">70</span></a></li>
+      <li class="l3"><a href="#p71"><span>Nano &amp; Aiding Skills</span><span class="n">71</span></a></li>
+      <li class="l3"><a href="#p73"><span>Spying Skills</span><span class="n">73</span></a></li>
+      <li class="l3"><a href="#p73"><span>Navigation Skills</span><span class="n">73</span></a></li>
+      <li class="l2"><a href="#p74"><span>Character Creation in Action</span><span class="n">74</span></a></li>
+      <li class="l0"><a href="#p75"><span>Section 2: Surviving Rubi-Ka</span><span class="n">75</span></a></li>
+      <li class="l1"><a href="#p77"><span>Chapter 3: Strategy</span><span class="n">77</span></a></li>
+      <li class="l2"><a href="#p78"><span>Combat</span><span class="n">78</span></a></li>
+      <li class="l3"><a href="#p78"><span>Combat Mechanics</span><span class="n">78</span></a></li>
+      <li class="l3"><a href="#p79"><span>Tactical Advice</span><span class="n">79</span></a></li>
+      <li class="l2"><a href="#p83"><span>Group Tactics</span><span class="n">83</span></a></li>
+      <li class="l3"><a href="#p83"><span>Why Group?</span><span class="n">83</span></a></li>
+      <li class="l3"><a href="#p85"><span>The Hunting Party</span><span class="n">85</span></a></li>
+      <li class="l3"><a href="#p93"><span>General Advice for Grouping</span><span class="n">93</span></a></li>
+      <li class="l2"><a href="#p96"><span>Soloing</span><span class="n">96</span></a></li>
+      <li class="l3"><a href="#p96"><span>Why Solo?</span><span class="n">96</span></a></li>
+      <li class="l2"><a href="#p97"><span>Healing and Dying</span><span class="n">97</span></a></li>
+      <li class="l3"><a href="#p97"><span>Healing Mechanics</span><span class="n">97</span></a></li>
+      <li class="l3"><a href="#p98"><span>Med School</span><span class="n">98</span></a></li>
+      <li class="l3"><a href="#p99"><span>The Mechanics of Dying</span><span class="n">99</span></a></li>
+      <li class="l2"><a href="#p101"><span>Hints and Tips</span><span class="n">101</span></a></li>
+      <li class="l3"><a href="#p101"><span>For Newbies</span><span class="n">101</span></a></li>
+      <li class="l3"><a href="#p103"><span>Missions</span><span class="n">103</span></a></li>
+      <li class="l3"><a href="#p104"><span>Exploring</span><span class="n">104</span></a></li>
+      <li class="l3"><a href="#p105"><span>Equipment</span><span class="n">105</span></a></li>
+      <li class="l3"><a href="#p106"><span>Contingencies</span><span class="n">106</span></a></li>
+      <li class="l3"><a href="#p107"><span>Interface Shortcuts</span><span class="n">107</span></a></li>
+      <li class="l1"><a href="#p109"><span>Chapter 4: Roleplaying</span><span class="n">109</span></a></li>
+      <li class="l2"><a href="#p110"><span>Courtesy</span><span class="n">110</span></a></li>
+      <li class="l3"><a href="#p111"><span>More on Courtesy</span><span class="n">111</span></a></li>
+      <li class="l3"><a href="#p112"><span>Combat Etiquette</span><span class="n">112</span></a></li>
+      <li class="l2"><a href="#p113"><span>Roleplaying Your Character</span><span class="n">113</span></a></li>
+      <li class="l2"><a href="#p114"><span>Scripts for Beginners</span><span class="n">114</span></a></li>
+      <li class="l3"><a href="#p115"><span>Creating the Script File</span><span class="n">115</span></a></li>
+      <li class="l3"><a href="#p115"><span>Running the Script</span><span class="n">115</span></a></li>
+      <li class="l3"><a href="#p116"><span>Composing Your Script</span><span class="n">116</span></a></li>
+      <li class="l2"><a href="#p118"><span>Macros for Beginners</span><span class="n">118</span></a></li>
+      <li class="l2"><a href="#p120"><span>Player vs. Player</span><span class="n">120</span></a></li>
+      <li class="l3"><a href="#p121"><span>Arenas</span><span class="n">121</span></a></li>
+      <li class="l2"><a href="#p122"><span>Player Organizations</span><span class="n">122</span></a></li>
+      <li class="l0"><a href="#p123"><span>Section 3: Rubi-Ka Revealed</span><span class="n">123</span></a></li>
+      <li class="l1"><a href="#p125"><span>Chapter 5: Nano-Tech</span><span class="n">125</span></a></li>
+      <li class="l2"><a href="#p126"><span>Nano-Tech</span><span class="n">126</span></a></li>
+      <li class="l2"><a href="#p128"><span>All Nano Formulas Through Level Thirty</span><span class="n">128</span></a></li>
+      <li class="l2"><a href="#p153"><span>All Nano Formulas Names and Levels</span><span class="n">153</span></a></li>
+      <li class="l2"><a href="#p161"><span>Nanos in a Bottle</span><span class="n">161</span></a></li>
+      <li class="l1"><a href="#p165"><span>Chapter 6: Equipment</span><span class="n">165</span></a></li>
+      <li class="l2"><a href="#p166"><span>Weapons</span><span class="n">166</span></a></li>
+      <li class="l2"><a href="#p175"><span>General, Faction-Based Startup Inventory</span><span class="n">175</span></a></li>
+      <li class="l2"><a href="#p178"><span>Vehicles</span><span class="n">178</span></a></li>
+      <li class="l2"><a href="#p179"><span>Implants</span><span class="n">179</span></a></li>
+      <li class="l2"><a href="#p184"><span>Armor</span><span class="n">184</span></a></li>
+      <li class="l1"><a href="#p187"><span>Chapter 7: Mutants, Monsters, and More</span><span class="n">187</span></a></li>
+      <li class="l2"><a href="#p188"><span>Monster Stats</span><span class="n">188</span></a></li>
+      <li class="l2"><a href="#p194"><span>Monster Cross-Reference</span><span class="n">194</span></a></li>
+      <li class="l1"><a href="#p199"><span>Chapter 8: Missions</span><span class="n">199</span></a></li>
+      <li class="l2"><a href="#p200"><span>The Mission Booth</span><span class="n">200</span></a></li>
+      <li class="l2"><a href="#p201"><span>Finding Missions, Inside the Mission</span><span class="n">201</span></a></li>
+      <li class="l2"><a href="#p203"><span>Mission Combat</span><span class="n">203</span></a></li>
+      <li class="l1"><a href="#p205"><span>Chapter 9: Regions of Rubi-Ka</span><span class="n">205</span></a></li>
+      <li class="l2"><a href="#p207"><span>The Grid Maps</span><span class="n">207</span></a></li>
+      <li class="l2"><a href="#p207"><span>Playfield Maps</span><span class="n">207</span></a></li>
+      <li class="l2"><a href="#p212"><span>Aegean</span><span class="n">212</span></a></li>
+      <li class="l2"><a href="#p214"><span>Athen Shire</span><span class="n">214</span></a></li>
+      <li class="l2"><a href="#p216"><span>Clondyke</span><span class="n">216</span></a></li>
+      <li class="l2"><a href="#p218"><span>4 Holes</span><span class="n">218</span></a></li>
+      <li class="l2"><a href="#p219"><span>Galway County</span><span class="n">219</span></a></li>
+      <li class="l2"><a href="#p222"><span>Lush Fields</span><span class="n">222</span></a></li>
+      <li class="l2"><a href="#p224"><span>Newland</span><span class="n">224</span></a></li>
+      <li class="l2"><a href="#p227"><span>Omni Forest</span><span class="n">227</span></a></li>
+      <li class="l2"><a href="#p230"><span>Stret West Bank</span><span class="n">230</span></a></li>
+      <li class="l2"><a href="#p232"><span>Tir County</span><span class="n">232</span></a></li>
+      <li class="l2"><a href="#p236"><span>Varmint Woods</span><span class="n">236</span></a></li>
+      <li class="l1"><a href="#p239"><span>Chapter 10: Cities</span><span class="n">239</span></a></li>
+      <li class="l2"><a href="#p240"><span>Newland—West</span><span class="n">240</span></a></li>
+      <li class="l2"><a href="#p241"><span>Newland—East, Clan Backyard Area</span><span class="n">241</span></a></li>
+      <li class="l2"><a href="#p242"><span>City of Tir</span><span class="n">242</span></a></li>
+      <li class="l2"><a href="#p244"><span>OMNI-1—Omni Trade</span><span class="n">244</span></a></li>
+      <li class="l2"><a href="#p246"><span>OMNI-1—Central Plaza</span><span class="n">246</span></a></li>
+      <li class="l0"><a href="#p247"><span>Appendix: Glossary</span><span class="n">247</span></a></li>
+    </ol>
+  </nav>
+  <main class="pages">
+    <figure class="page" id="front-cover" data-label="front cover"><img src="pages/001.jpg" width="1497" height="1791" decoding="async" alt="Front cover"></figure>
+    <figure class="page" id="pi" data-label="i"><img src="pages/002.jpg" width="1497" height="1791" decoding="async" alt="Page i"></figure>
+    <figure class="page" id="pii" data-label="ii"><img src="pages/003.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page ii"></figure>
+    <figure class="page" id="piii" data-label="iii"><img src="pages/004.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page iii"></figure>
+    <figure class="page" id="piv" data-label="iv"><img src="pages/005.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page iv"></figure>
+    <figure class="page" id="pv" data-label="v"><img src="pages/006.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page v"></figure>
+    <figure class="page" id="pvi" data-label="vi"><img src="pages/007.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page vi"></figure>
+    <figure class="page" id="p7" data-label="7"><img src="pages/008.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 7"></figure>
+    <figure class="page" id="p8" data-label="8"><img src="pages/009.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 8"></figure>
+    <figure class="page" id="p9" data-label="9"><img src="pages/010.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 9"></figure>
+    <figure class="page" id="p10" data-label="10"><img src="pages/011.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 10"></figure>
+    <figure class="page" id="p11" data-label="11"><img src="pages/012.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 11"></figure>
+    <figure class="page" id="p12" data-label="12"><img src="pages/013.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 12"></figure>
+    <figure class="page" id="p13" data-label="13"><img src="pages/014.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 13"></figure>
+    <figure class="page" id="p14" data-label="14"><img src="pages/015.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 14"></figure>
+    <figure class="page" id="p15" data-label="15"><img src="pages/016.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 15"></figure>
+    <figure class="page" id="p16" data-label="16"><img src="pages/017.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 16"></figure>
+    <figure class="page" id="p17" data-label="17"><img src="pages/018.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 17"></figure>
+    <figure class="page" id="p18" data-label="18"><img src="pages/019.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 18"></figure>
+    <figure class="page" id="p19" data-label="19"><img src="pages/020.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 19"></figure>
+    <figure class="page" id="p20" data-label="20"><img src="pages/021.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 20"></figure>
+    <figure class="page" id="p21" data-label="21"><img src="pages/022.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 21"></figure>
+    <figure class="page" id="p22" data-label="22"><img src="pages/023.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 22"></figure>
+    <figure class="page" id="p23" data-label="23"><img src="pages/024.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 23"></figure>
+    <figure class="page" id="p24" data-label="24"><img src="pages/025.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 24"></figure>
+    <figure class="page" id="p25" data-label="25"><img src="pages/026.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 25"></figure>
+    <figure class="page" id="p26" data-label="26"><img src="pages/027.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 26"></figure>
+    <figure class="page" id="p27" data-label="27"><img src="pages/028.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 27"></figure>
+    <figure class="page" id="p28" data-label="28"><img src="pages/029.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 28"></figure>
+    <figure class="page" id="p29" data-label="29"><img src="pages/030.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 29"></figure>
+    <figure class="page" id="p30" data-label="30"><img src="pages/031.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 30"></figure>
+    <figure class="page" id="p31" data-label="31"><img src="pages/032.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 31"></figure>
+    <figure class="page" id="p32" data-label="32"><img src="pages/033.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 32"></figure>
+    <figure class="page" id="p33" data-label="33"><img src="pages/034.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 33"></figure>
+    <figure class="page" id="p34" data-label="34"><img src="pages/035.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 34"></figure>
+    <figure class="page" id="p35" data-label="35"><img src="pages/036.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 35"></figure>
+    <figure class="page" id="p36" data-label="36"><img src="pages/037.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 36"></figure>
+    <figure class="page" id="p37" data-label="37"><img src="pages/038.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 37"></figure>
+    <figure class="page" id="p38" data-label="38"><img src="pages/039.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 38"></figure>
+    <figure class="page" id="p39" data-label="39"><img src="pages/040.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 39"></figure>
+    <figure class="page" id="p40" data-label="40"><img src="pages/041.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 40"></figure>
+    <figure class="page" id="p41" data-label="41"><img src="pages/042.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 41"></figure>
+    <figure class="page" id="p42" data-label="42"><img src="pages/043.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 42"></figure>
+    <figure class="page" id="p43" data-label="43"><img src="pages/044.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 43"></figure>
+    <figure class="page" id="p44" data-label="44"><img src="pages/045.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 44"></figure>
+    <figure class="page" id="p45" data-label="45"><img src="pages/046.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 45"></figure>
+    <figure class="page" id="p46" data-label="46"><img src="pages/047.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 46"></figure>
+    <figure class="page" id="p47" data-label="47"><img src="pages/048.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 47"></figure>
+    <figure class="page" id="p48" data-label="48"><img src="pages/049.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 48"></figure>
+    <figure class="page" id="p49" data-label="49"><img src="pages/050.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 49"></figure>
+    <figure class="page" id="p50" data-label="50"><img src="pages/051.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 50"></figure>
+    <figure class="page" id="p51" data-label="51"><img src="pages/052.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 51"></figure>
+    <figure class="page" id="p52" data-label="52"><img src="pages/053.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 52"></figure>
+    <figure class="page" id="p53" data-label="53"><img src="pages/054.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 53"></figure>
+    <figure class="page" id="p54" data-label="54"><img src="pages/055.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 54"></figure>
+    <figure class="page" id="p55" data-label="55"><img src="pages/056.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 55"></figure>
+    <figure class="page" id="p56" data-label="56"><img src="pages/057.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 56"></figure>
+    <figure class="page" id="p57" data-label="57"><img src="pages/058.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 57"></figure>
+    <figure class="page" id="p58" data-label="58"><img src="pages/059.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 58"></figure>
+    <figure class="page" id="p59" data-label="59"><img src="pages/060.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 59"></figure>
+    <figure class="page" id="p60" data-label="60"><img src="pages/061.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 60"></figure>
+    <figure class="page" id="p61" data-label="61"><img src="pages/062.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 61"></figure>
+    <figure class="page" id="p62" data-label="62"><img src="pages/063.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 62"></figure>
+    <figure class="page" id="p63" data-label="63"><img src="pages/064.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 63"></figure>
+    <figure class="page" id="p64" data-label="64"><img src="pages/065.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 64"></figure>
+    <figure class="page" id="p65" data-label="65"><img src="pages/066.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 65"></figure>
+    <figure class="page" id="p66" data-label="66"><img src="pages/067.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 66"></figure>
+    <figure class="page" id="p67" data-label="67"><img src="pages/068.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 67"></figure>
+    <figure class="page" id="p68" data-label="68"><img src="pages/069.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 68"></figure>
+    <figure class="page" id="p69" data-label="69"><img src="pages/070.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 69"></figure>
+    <figure class="page" id="p70" data-label="70"><img src="pages/071.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 70"></figure>
+    <figure class="page" id="p71" data-label="71"><img src="pages/072.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 71"></figure>
+    <figure class="page" id="p72" data-label="72"><img src="pages/073.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 72"></figure>
+    <figure class="page" id="p73" data-label="73"><img src="pages/074.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 73"></figure>
+    <figure class="page" id="p74" data-label="74"><img src="pages/075.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 74"></figure>
+    <figure class="page" id="p75" data-label="75"><img src="pages/076.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 75"></figure>
+    <figure class="page" id="p76" data-label="76"><img src="pages/077.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 76"></figure>
+    <figure class="page" id="p77" data-label="77"><img src="pages/078.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 77"></figure>
+    <figure class="page" id="p78" data-label="78"><img src="pages/079.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 78"></figure>
+    <figure class="page" id="p79" data-label="79"><img src="pages/080.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 79"></figure>
+    <figure class="page" id="p80" data-label="80"><img src="pages/081.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 80"></figure>
+    <figure class="page" id="p81" data-label="81"><img src="pages/082.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 81"></figure>
+    <figure class="page" id="p82" data-label="82"><img src="pages/083.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 82"></figure>
+    <figure class="page" id="p83" data-label="83"><img src="pages/084.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 83"></figure>
+    <figure class="page" id="p84" data-label="84"><img src="pages/085.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 84"></figure>
+    <figure class="page" id="p85" data-label="85"><img src="pages/086.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 85"></figure>
+    <figure class="page" id="p86" data-label="86"><img src="pages/087.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 86"></figure>
+    <figure class="page" id="p87" data-label="87"><img src="pages/088.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 87"></figure>
+    <figure class="page" id="p88" data-label="88"><img src="pages/089.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 88"></figure>
+    <figure class="page" id="p89" data-label="89"><img src="pages/090.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 89"></figure>
+    <figure class="page" id="p90" data-label="90"><img src="pages/091.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 90"></figure>
+    <figure class="page" id="p91" data-label="91"><img src="pages/092.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 91"></figure>
+    <figure class="page" id="p92" data-label="92"><img src="pages/093.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 92"></figure>
+    <figure class="page" id="p93" data-label="93"><img src="pages/094.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 93"></figure>
+    <figure class="page" id="p94" data-label="94"><img src="pages/095.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 94"></figure>
+    <figure class="page" id="p95" data-label="95"><img src="pages/096.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 95"></figure>
+    <figure class="page" id="p96" data-label="96"><img src="pages/097.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 96"></figure>
+    <figure class="page" id="p97" data-label="97"><img src="pages/098.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 97"></figure>
+    <figure class="page" id="p98" data-label="98"><img src="pages/099.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 98"></figure>
+    <figure class="page" id="p99" data-label="99"><img src="pages/100.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 99"></figure>
+    <figure class="page" id="p100" data-label="100"><img src="pages/101.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 100"></figure>
+    <figure class="page" id="p101" data-label="101"><img src="pages/102.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 101"></figure>
+    <figure class="page" id="p102" data-label="102"><img src="pages/103.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 102"></figure>
+    <figure class="page" id="p103" data-label="103"><img src="pages/104.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 103"></figure>
+    <figure class="page" id="p104" data-label="104"><img src="pages/105.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 104"></figure>
+    <figure class="page" id="p105" data-label="105"><img src="pages/106.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 105"></figure>
+    <figure class="page" id="p106" data-label="106"><img src="pages/107.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 106"></figure>
+    <figure class="page" id="p107" data-label="107"><img src="pages/108.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 107"></figure>
+    <figure class="page" id="p108" data-label="108"><img src="pages/109.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 108"></figure>
+    <figure class="page" id="p109" data-label="109"><img src="pages/110.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 109"></figure>
+    <figure class="page" id="p110" data-label="110"><img src="pages/111.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 110"></figure>
+    <figure class="page" id="p111" data-label="111"><img src="pages/112.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 111"></figure>
+    <figure class="page" id="p112" data-label="112"><img src="pages/113.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 112"></figure>
+    <figure class="page" id="p113" data-label="113"><img src="pages/114.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 113"></figure>
+    <figure class="page" id="p114" data-label="114"><img src="pages/115.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 114"></figure>
+    <figure class="page" id="p115" data-label="115"><img src="pages/116.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 115"></figure>
+    <figure class="page" id="p116" data-label="116"><img src="pages/117.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 116"></figure>
+    <figure class="page" id="p117" data-label="117"><img src="pages/118.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 117"></figure>
+    <figure class="page" id="p118" data-label="118"><img src="pages/119.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 118"></figure>
+    <figure class="page" id="p119" data-label="119"><img src="pages/120.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 119"></figure>
+    <figure class="page" id="p120" data-label="120"><img src="pages/121.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 120"></figure>
+    <figure class="page" id="p121" data-label="121"><img src="pages/122.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 121"></figure>
+    <figure class="page" id="p122" data-label="122"><img src="pages/123.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 122"></figure>
+    <figure class="page" id="p123" data-label="123"><img src="pages/124.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 123"></figure>
+    <figure class="page" id="p124" data-label="124"><img src="pages/125.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 124"></figure>
+    <figure class="page" id="p125" data-label="125"><img src="pages/126.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 125"></figure>
+    <figure class="page" id="p126" data-label="126"><img src="pages/127.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 126"></figure>
+    <figure class="page" id="p127" data-label="127"><img src="pages/128.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 127"></figure>
+    <figure class="page" id="p128" data-label="128"><img src="pages/129.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 128"></figure>
+    <figure class="page" id="p129" data-label="129"><img src="pages/130.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 129"></figure>
+    <figure class="page" id="p130" data-label="130"><img src="pages/131.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 130"></figure>
+    <figure class="page" id="p131" data-label="131"><img src="pages/132.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 131"></figure>
+    <figure class="page" id="p132" data-label="132"><img src="pages/133.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 132"></figure>
+    <figure class="page" id="p133" data-label="133"><img src="pages/134.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 133"></figure>
+    <figure class="page" id="p134" data-label="134"><img src="pages/135.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 134"></figure>
+    <figure class="page" id="p135" data-label="135"><img src="pages/136.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 135"></figure>
+    <figure class="page" id="p136" data-label="136"><img src="pages/137.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 136"></figure>
+    <figure class="page" id="p137" data-label="137"><img src="pages/138.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 137"></figure>
+    <figure class="page" id="p138" data-label="138"><img src="pages/139.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 138"></figure>
+    <figure class="page" id="p139" data-label="139"><img src="pages/140.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 139"></figure>
+    <figure class="page" id="p140" data-label="140"><img src="pages/141.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 140"></figure>
+    <figure class="page" id="p141" data-label="141"><img src="pages/142.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 141"></figure>
+    <figure class="page" id="p142" data-label="142"><img src="pages/143.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 142"></figure>
+    <figure class="page" id="p143" data-label="143"><img src="pages/144.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 143"></figure>
+    <figure class="page" id="p144" data-label="144"><img src="pages/145.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 144"></figure>
+    <figure class="page" id="p145" data-label="145"><img src="pages/146.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 145"></figure>
+    <figure class="page" id="p146" data-label="146"><img src="pages/147.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 146"></figure>
+    <figure class="page" id="p147" data-label="147"><img src="pages/148.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 147"></figure>
+    <figure class="page" id="p148" data-label="148"><img src="pages/149.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 148"></figure>
+    <figure class="page" id="p149" data-label="149"><img src="pages/150.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 149"></figure>
+    <figure class="page" id="p150" data-label="150"><img src="pages/151.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 150"></figure>
+    <figure class="page" id="p151" data-label="151"><img src="pages/152.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 151"></figure>
+    <figure class="page" id="p152" data-label="152"><img src="pages/153.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 152"></figure>
+    <figure class="page" id="p153" data-label="153"><img src="pages/154.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 153"></figure>
+    <figure class="page" id="p154" data-label="154"><img src="pages/155.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 154"></figure>
+    <figure class="page" id="p155" data-label="155"><img src="pages/156.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 155"></figure>
+    <figure class="page" id="p156" data-label="156"><img src="pages/157.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 156"></figure>
+    <figure class="page" id="p157" data-label="157"><img src="pages/158.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 157"></figure>
+    <figure class="page" id="p158" data-label="158"><img src="pages/159.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 158"></figure>
+    <figure class="page" id="p159" data-label="159"><img src="pages/160.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 159"></figure>
+    <figure class="page" id="p160" data-label="160"><img src="pages/161.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 160"></figure>
+    <figure class="page" id="p161" data-label="161"><img src="pages/162.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 161"></figure>
+    <figure class="page" id="p162" data-label="162"><img src="pages/163.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 162"></figure>
+    <figure class="page" id="p163" data-label="163"><img src="pages/164.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 163"></figure>
+    <figure class="page" id="p164" data-label="164"><img src="pages/165.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 164"></figure>
+    <figure class="page" id="p165" data-label="165"><img src="pages/166.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 165"></figure>
+    <figure class="page" id="p166" data-label="166"><img src="pages/167.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 166"></figure>
+    <figure class="page" id="p167" data-label="167"><img src="pages/168.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 167"></figure>
+    <figure class="page" id="p168" data-label="168"><img src="pages/169.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 168"></figure>
+    <figure class="page" id="p169" data-label="169"><img src="pages/170.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 169"></figure>
+    <figure class="page" id="p170" data-label="170"><img src="pages/171.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 170"></figure>
+    <figure class="page" id="p171" data-label="171"><img src="pages/172.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 171"></figure>
+    <figure class="page" id="p172" data-label="172"><img src="pages/173.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 172"></figure>
+    <figure class="page" id="p173" data-label="173"><img src="pages/174.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 173"></figure>
+    <figure class="page" id="p174" data-label="174"><img src="pages/175.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 174"></figure>
+    <figure class="page" id="p175" data-label="175"><img src="pages/176.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 175"></figure>
+    <figure class="page" id="p176" data-label="176"><img src="pages/177.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 176"></figure>
+    <figure class="page" id="p177" data-label="177"><img src="pages/178.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 177"></figure>
+    <figure class="page" id="p178" data-label="178"><img src="pages/179.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 178"></figure>
+    <figure class="page" id="p179" data-label="179"><img src="pages/180.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 179"></figure>
+    <figure class="page" id="p180" data-label="180"><img src="pages/181.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 180"></figure>
+    <figure class="page" id="p181" data-label="181"><img src="pages/182.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 181"></figure>
+    <figure class="page" id="p182" data-label="182"><img src="pages/183.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 182"></figure>
+    <figure class="page" id="p183" data-label="183"><img src="pages/184.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 183"></figure>
+    <figure class="page" id="p184" data-label="184"><img src="pages/185.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 184"></figure>
+    <figure class="page" id="p185" data-label="185"><img src="pages/186.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 185"></figure>
+    <figure class="page" id="p186" data-label="186"><img src="pages/187.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 186"></figure>
+    <figure class="page" id="p187" data-label="187"><img src="pages/188.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 187"></figure>
+    <figure class="page" id="p188" data-label="188"><img src="pages/189.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 188"></figure>
+    <figure class="page" id="p189" data-label="189"><img src="pages/190.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 189"></figure>
+    <figure class="page" id="p190" data-label="190"><img src="pages/191.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 190"></figure>
+    <figure class="page" id="p191" data-label="191"><img src="pages/192.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 191"></figure>
+    <figure class="page" id="p192" data-label="192"><img src="pages/193.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 192"></figure>
+    <figure class="page" id="p193" data-label="193"><img src="pages/194.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 193"></figure>
+    <figure class="page" id="p194" data-label="194"><img src="pages/195.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 194"></figure>
+    <figure class="page" id="p195" data-label="195"><img src="pages/196.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 195"></figure>
+    <figure class="page" id="p196" data-label="196"><img src="pages/197.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 196"></figure>
+    <figure class="page" id="p197" data-label="197"><img src="pages/198.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 197"></figure>
+    <figure class="page" id="p198" data-label="198"><img src="pages/199.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 198"></figure>
+    <figure class="page" id="p199" data-label="199"><img src="pages/200.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 199"></figure>
+    <figure class="page" id="p200" data-label="200"><img src="pages/201.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 200"></figure>
+    <figure class="page" id="p201" data-label="201"><img src="pages/202.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 201"></figure>
+    <figure class="page" id="p202" data-label="202"><img src="pages/203.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 202"></figure>
+    <figure class="page" id="p203" data-label="203"><img src="pages/204.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 203"></figure>
+    <figure class="page" id="p204" data-label="204"><img src="pages/205.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 204"></figure>
+    <figure class="page" id="p205" data-label="205"><img src="pages/206.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 205"></figure>
+    <figure class="page" id="p206" data-label="206"><img src="pages/207.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 206"></figure>
+    <figure class="page" id="p207" data-label="207"><img src="pages/208.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 207"></figure>
+    <figure class="page" id="p208" data-label="208"><img src="pages/209.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 208"></figure>
+    <figure class="page" id="p209" data-label="209"><img src="pages/210.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 209"></figure>
+    <figure class="page" id="p210" data-label="210"><img src="pages/211.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 210"></figure>
+    <figure class="page" id="p211" data-label="211"><img src="pages/212.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 211"></figure>
+    <figure class="page" id="p212" data-label="212"><img src="pages/213.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 212"></figure>
+    <figure class="page" id="p213" data-label="213"><img src="pages/214.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 213"></figure>
+    <figure class="page" id="p214" data-label="214"><img src="pages/215.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 214"></figure>
+    <figure class="page" id="p215" data-label="215"><img src="pages/216.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 215"></figure>
+    <figure class="page" id="p216" data-label="216"><img src="pages/217.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 216"></figure>
+    <figure class="page" id="p217" data-label="217"><img src="pages/218.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 217"></figure>
+    <figure class="page" id="p218" data-label="218"><img src="pages/219.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 218"></figure>
+    <figure class="page" id="p219" data-label="219"><img src="pages/220.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 219"></figure>
+    <figure class="page" id="p220" data-label="220"><img src="pages/221.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 220"></figure>
+    <figure class="page" id="p221" data-label="221"><img src="pages/222.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 221"></figure>
+    <figure class="page" id="p222" data-label="222"><img src="pages/223.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 222"></figure>
+    <figure class="page" id="p223" data-label="223"><img src="pages/224.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 223"></figure>
+    <figure class="page" id="p224" data-label="224"><img src="pages/225.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 224"></figure>
+    <figure class="page" id="p225" data-label="225"><img src="pages/226.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 225"></figure>
+    <figure class="page" id="p226" data-label="226"><img src="pages/227.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 226"></figure>
+    <figure class="page" id="p227" data-label="227"><img src="pages/228.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 227"></figure>
+    <figure class="page" id="p228" data-label="228"><img src="pages/229.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 228"></figure>
+    <figure class="page" id="p229" data-label="229"><img src="pages/230.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 229"></figure>
+    <figure class="page" id="p230" data-label="230"><img src="pages/231.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 230"></figure>
+    <figure class="page" id="p231" data-label="231"><img src="pages/232.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 231"></figure>
+    <figure class="page" id="p232" data-label="232"><img src="pages/233.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 232"></figure>
+    <figure class="page" id="p233" data-label="233"><img src="pages/234.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 233"></figure>
+    <figure class="page" id="p234" data-label="234"><img src="pages/235.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 234"></figure>
+    <figure class="page" id="p235" data-label="235"><img src="pages/236.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 235"></figure>
+    <figure class="page" id="p236" data-label="236"><img src="pages/237.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 236"></figure>
+    <figure class="page" id="p237" data-label="237"><img src="pages/238.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 237"></figure>
+    <figure class="page" id="p238" data-label="238"><img src="pages/239.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 238"></figure>
+    <figure class="page" id="p239" data-label="239"><img src="pages/240.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 239"></figure>
+    <figure class="page" id="p240" data-label="240"><img src="pages/241.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 240"></figure>
+    <figure class="page" id="p241" data-label="241"><img src="pages/242.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 241"></figure>
+    <figure class="page" id="p242" data-label="242"><img src="pages/243.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 242"></figure>
+    <figure class="page" id="p243" data-label="243"><img src="pages/244.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 243"></figure>
+    <figure class="page" id="p244" data-label="244"><img src="pages/245.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 244"></figure>
+    <figure class="page" id="p245" data-label="245"><img src="pages/246.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 245"></figure>
+    <figure class="page" id="p246" data-label="246"><img src="pages/247.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 246"></figure>
+    <figure class="page" id="p247" data-label="247"><img src="pages/248.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 247"></figure>
+    <figure class="page" id="p248" data-label="248"><img src="pages/249.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 248"></figure>
+    <figure class="page" id="p249" data-label="249"><img src="pages/250.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 249"></figure>
+    <figure class="page" id="p250" data-label="250"><img src="pages/251.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 250"></figure>
+    <figure class="page" id="p251" data-label="251"><img src="pages/252.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 251"></figure>
+    <figure class="page" id="p252" data-label="252"><img src="pages/253.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 252"></figure>
+    <figure class="page" id="p253" data-label="253"><img src="pages/254.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 253"></figure>
+    <figure class="page" id="p254" data-label="254"><img src="pages/255.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 254"></figure>
+    <figure class="page" id="p255" data-label="255"><img src="pages/256.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 255"></figure>
+    <figure class="page" id="p256" data-label="256"><img src="pages/257.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Page 256"></figure>
+    <figure class="page" id="back-cover" data-label="back cover"><img src="pages/258.jpg" width="1497" height="1791" loading="lazy" decoding="async" alt="Back cover"></figure>
+  </main>
+</div>
+
+<footer class="wrap foot">
+  <p>Thanks go to Spinnerite for providing scans of the Sybex strategy guide.</p>
+  <p>Anarchy Online: Sybex Official Strategies &amp; Secrets by Chris W. McCubbin, Sybex, 2001. The book is out of print and belongs to its publisher and Funcom, who can ask for its removal on <a href="https://github.com/Anarchaeology/strategy-guide">GitHub<span aria-hidden="true">&nbsp;↗</span></a>.</p>
+</footer>
+
+<script src="guide.js" defer></script>
+</body>
+</html>
