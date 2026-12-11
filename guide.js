@@ -6,7 +6,7 @@
   const bar = document.querySelector('.bar'), box = document.getElementById('goto');
   const toc = document.getElementById('toc'), tocBtn = document.getElementById('toc-btn');
   const contents = document.getElementById('contents'), results = document.getElementById('results');
-  const sbox = document.getElementById('search'), found = document.getElementById('found');
+  const sbox = document.getElementById('search'), found = document.getElementById('found'), clear = document.getElementById('clear');
   const prev = document.getElementById('prev'), next = document.getElementById('next');
   const links = [...contents.querySelectorAll('a')].map(a => ({ a, i: pages.findIndex(p => '#' + p.id === a.getAttribute('href')) }));
   const wide = matchMedia('(min-width: 900px)');
@@ -209,7 +209,19 @@
   };
   let typing = 0;
   sbox.addEventListener('focus', () => load().catch(() => {}));
-  sbox.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => load().then(search, () => {}), 120); });
+  sbox.addEventListener('input', () => {
+    clear.hidden = !sbox.value;
+    clearTimeout(typing);
+    typing = setTimeout(() => load().then(search, () => {}), 120);
+  });
+  // the cross empties the box at once and leaves the cursor in it, ready for the next search
+  clear.addEventListener('click', () => {
+    sbox.value = '';
+    clear.hidden = true;
+    clearTimeout(typing);
+    load().then(search, () => {});
+    sbox.focus();
+  });
   // Enter goes to the next page the search was found on, Shift+Enter to the one before, round and round
   sbox.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || !hits.size) return;
@@ -243,7 +255,7 @@
   // an address that carries a search (?q=agility) opens with it made; its words go into the box now, before anything
   // writes the address again
   const asked = new URLSearchParams(location.search).get('q');
-  if (asked) sbox.value = asked;
+  if (asked) { sbox.value = asked; clear.hidden = false; }
   // opening or closing the contents above moved the pages, so go to the address's page again before watching. (The
   // fragment is compared as it stands: page ids need no decoding, and decoding a broken one, "#p2%", throws.)
   const first = fromHash(location.hash);

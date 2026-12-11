@@ -128,7 +128,12 @@ page = f"""<!doctype html>
 <div class="wrap reader">
   <nav class="toc" id="toc" aria-label="Contents and search">
     <div class="find">
-      <input id="search" type="search" placeholder="Search the book" autocomplete="off" spellcheck="false" aria-label="Search the book">
+      <div class="field">
+        <input id="search" type="search" placeholder="Search the book" autocomplete="off" spellcheck="false" aria-label="Search the book">
+        <button id="clear" type="button" aria-label="Clear the search" title="Clear the search" hidden>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+      </div>
       <p id="found" class="found" aria-live="polite" hidden></p>
     </div>
     <ol id="results" class="results" hidden></ol>
