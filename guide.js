@@ -3,7 +3,7 @@
 // searches the book's text (read from the scan by OCR), marking the words it finds on the pages.
 (() => {
   const pages = [...document.querySelectorAll('.page')];
-  const bar = document.querySelector('.bar'), box = document.getElementById('goto');
+  const bar = document.querySelector('.bar'), box = document.getElementById('goto'), masthead = document.querySelector('.top');
   const toc = document.getElementById('toc'), tocBtn = document.getElementById('toc-btn');
   const contents = document.getElementById('contents'), results = document.getElementById('results');
   const sbox = document.getElementById('search'), found = document.getElementById('found'), clear = document.getElementById('clear');
@@ -277,6 +277,8 @@
     place = { i: lo, part: (line - r.top) / r.height };   // which page is at the line, and how far down it
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) lo = pages.length - 1;
     if (held) { if (Math.abs(scrollY - held.y) < 2) lo = held.i; else held = null; }   // see hold()
+    // with the masthead out of sight, the bar shows the logo that leads to the front page
+    document.body.toggleAttribute('data-away', masthead.getBoundingClientRect().bottom <= 1);
     show(lo);
   };
   addEventListener('scroll', find, { passive: true });

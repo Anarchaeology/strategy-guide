@@ -121,6 +121,7 @@ page = f"""<!doctype html>
 
 <div class="bar">
   <div class="wrap">
+    <a class="home" href="/" aria-label="Anarchaeology, the front page" title="Anarchaeology, the front page"><img src="/logo.png" alt="" width="30" height="30"></a>
     <button class="btn icon" id="toc-btn" type="button" aria-controls="toc" aria-expanded="true" aria-label="Hide sidebar" title="Hide sidebar">
       <svg class="i-side" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="2.25" y="3.25" width="15.5" height="13.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.75 3.25v13.5" stroke="currentColor" stroke-width="1.5"/><rect class="pane" x="3.9" y="4.9" width="2.6" height="10.2" rx="0.9" fill="currentColor"/></svg>
       <svg class="i-list" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5.5h1.2M7.2 5.5H17M3 10h1.2M7.2 10H17M3 14.5h1.2M7.2 14.5H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -130,7 +131,7 @@ page = f"""<!doctype html>
     </button>
     <label class="goto"><span class="word">Page</span>
       <input id="goto" type="text" value="" autocomplete="off" spellcheck="false" aria-label="Page">
-      <span>of {last_numbered}</span></label>
+      <span class="of">of {last_numbered}</span></label>
     <button class="btn" id="prev" type="button" aria-label="Previous page">&lsaquo;</button>
     <button class="btn" id="next" type="button" aria-label="Next page">&rsaquo;</button>
   </div>
