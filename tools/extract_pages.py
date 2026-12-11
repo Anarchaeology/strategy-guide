@@ -16,6 +16,7 @@ with open(path, "rb") as f:
 
 OBJ = re.compile(rb"(\d+)\s+(\d+)\s+obj\b")
 objs = {}  # number -> (dictionary text, stream offset or None, stream length or None)
+by_ref = {}  # stream object -> the object holding its length, where the dictionary says "/Length 12 0 R"
 pos = 0
 while True:
     m = OBJ.search(data, pos)
@@ -32,13 +33,24 @@ while True:
             body += 2
         elif data[body:body + 1] in (b"\n", b"\r"):
             body += 1
-        lm = re.search(rb"/Length\s+(\d+)(?!\s+\d+\s+R)", d)
+        # A length is a number, or a pointer to an object holding the number ("/Length 123 0 R"). The (?!\d) keeps the
+        # first pattern from reading a pointer's "123" as the number 12 by giving back a digit. A pointed-to length may
+        # sit after the stream, so the stream is first taken up to "endstream" and its length set right after the pass.
+        lm = re.search(rb"/Length\s+(\d+)(?!\d|\s+\d+\s+R)", d)
+        ref = re.search(rb"/Length\s+(\d+)\s+\d+\s+R", d)
         length = int(lm.group(1)) if lm else data.find(b"endstream", body) - body
+        if not lm and ref:
+            by_ref[int(m.group(1))] = int(ref.group(1))
         objs[int(m.group(1))] = (d, body, length)
         pos = body + length
     else:
         objs[int(m.group(1))] = (bytes(data[m.end():e]), None, None)
         pos = e + 6
+
+for num, holder in by_ref.items():
+    held = re.fullmatch(rb"\s*(\d+)\s*", objs[holder][0]) if holder in objs else None
+    if held:
+        objs[num] = (objs[num][0], objs[num][1], int(held.group(1)))
 
 REF = rb"\s+(\d+)\s+\d+\s+R"
 root = int(re.findall(rb"/Root" + REF, data)[-1])

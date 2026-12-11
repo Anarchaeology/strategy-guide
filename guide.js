@@ -10,7 +10,7 @@
   const prev = document.getElementById('prev'), next = document.getElementById('next');
   const links = [...contents.querySelectorAll('a')].map(a => ({ a, i: pages.findIndex(p => '#' + p.id === a.getAttribute('href')) }));
   const wide = matchMedia('(min-width: 900px)');
-  let current = -1, place = null, find = () => {};
+  let current = -1, place = null, held = null, find = () => {};
   // after the layout has changed under the reader (the window resized, the sidebar shown or hidden), bring back the
   // page that was on screen, at the same point down it
   const keepPlace = () => {
@@ -48,7 +48,13 @@
   tocBtn.addEventListener('click', () => { setToc(document.body.dataset.toc !== 'open'); keepPlace(); });
   toc.addEventListener('click', e => { if (e.target.closest('a') && !wide.matches) setToc(false); });
 
-  const go = i => { if (i >= 0 && i < pages.length) pages[i].scrollIntoView(); };
+  // going to a page by name (the arrows, the page box, a link, a search step) makes it the page shown for as long as
+  // the window stays where that put it. Without this the last pages could not be reached in a tall window: the book
+  // can scroll no further, the rule below calls the page at its end the back cover, and Previous went nowhere.
+  const hold = i => { pages[i].scrollIntoView(); held = { i, y: scrollY }; find(); };
+  const go = i => { if (i >= 0 && i < pages.length) hold(i); };
+  const fromHash = hash => pages.findIndex(p => '#' + p.id === hash);
+  addEventListener('hashchange', e => { const i = fromHash(new URL(e.newURL).hash); if (i >= 0) hold(i); });
   prev.addEventListener('click', () => go(current - 1));
   next.addEventListener('click', () => go(current + 1));
 
@@ -71,33 +77,55 @@
     if (e.key === 'ArrowRight') { go(current + 1); e.preventDefault(); }
   });
 
+  // the address names the page on screen and the search, so a copied link opens the same way; the front cover is just
+  // the section's address. Written a quarter of a second after things settle, not on every page scrolled past: Safari
+  // refuses more than 100 of these in 30 seconds, and its refusal must not stop anything else
+  let addressing = 0;
+  const setAddress = () => {
+    clearTimeout(addressing);
+    addressing = setTimeout(() => {
+      const q = sbox.value.trim();
+      const url = location.pathname + (fold(q).length > 1 ? '?q=' + encodeURIComponent(q) : '') + (current > 0 ? '#' + pages[current].id : '');
+      try { history.replaceState(null, '', url); } catch (e) { /* the next change tries again */ }
+    }, 250);
+  };
+
   // ---- search ----
   // search.json holds each page's words line by line; words/NNN.json holds the same words with their boxes, in the
-  // same order. A page's text here is its words joined by spaces, a word broken over a line end ("apti-" "tudes")
-  // made whole, so a search finds it; starts[k] is where word k begins in that text, which is how a place found in
-  // the text leads back to the boxes to draw.
-  const fold = s => s.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-');
+  // same order. A page's text here is its words joined by spaces; starts[k] is where word k begins in it, which is how
+  // a place found in the text leads back to the words, and so to the boxes to draw.
+  // Hyphens between letters are left out of the text and of what is searched for, so "meta-physicist" finds the word
+  // however it is printed: whole, or broken over a line end ("Meta-" "Physicist"), where nothing tells a real hyphen
+  // from one the typesetter added ("apti-" "tudes"). Between digits they stay ("1-20").
+  const fold = s => s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, '-')
+    .replace(/(\p{L})-(?=\p{L})/gu, '$1');
   let book = null, loading = null, query = '', hits = new Map();   // hits: page -> [[from, to], ...] in its text
   const boxes = new Map();                                         // page -> its words' boxes, once asked for
-  const load = () => loading || (loading = fetch('search.json').then(r => r.json()).then(data => {
+  const getJson = url => fetch(url).then(r => { if (!r.ok) throw new Error(url + ': ' + r.status); return r.json(); });
+  const wordAt = (starts, at) => { let k = starts.length - 1; while (k > 0 && starts[k] > at) k--; return k; };
+  // a download that fails is forgotten, so the next keystroke tries again
+  const load = () => loading || (loading = getJson('search.json').then(data => {
     book = data.pages.map(lines => {
+      // text is what is searched; shown is the same words as printed, for the results list (from[k] to to[k] is word k)
       let text = '', shown = '';
-      const starts = [];
+      const starts = [], from = [], to = [];
       lines.forEach((line, li) => {
         const words = line.split(' ');
         words.forEach((w, wi) => {
           const broken = wi === words.length - 1 && li < lines.length - 1 && w.length > 1 && w.endsWith('-');
-          if (broken) w = w.slice(0, -1);
-          let f = fold(w);
-          if (f.length !== w.length) w = f;   // keep the two texts the same length, so a place in one is a place in the other
           starts.push(text.length);
-          text += f + (broken ? '' : ' ');
-          shown += w + (broken ? '' : ' ');
+          text += fold(broken ? w.slice(0, -1) : w) + (broken ? '' : ' ');
+          // shown keeps a line-end hyphen before a capital or a digit ("Meta-Physicist") and drops it before a small
+          // letter ("aptitudes"): a guess, and only for how the result reads
+          from.push(shown.length);
+          shown += broken && /^\p{Ll}/u.test(lines[li + 1]) ? w.slice(0, -1) : w;
+          to.push(shown.length);
+          if (!broken) shown += ' ';
         });
       });
-      return { text, shown, starts };
+      return { text, shown, starts, from, to };
     });
-  }));
+  }).catch(e => { loading = null; throw e; }));
 
   const clearHits = () => document.querySelectorAll('.hits').forEach(h => h.remove());
   // draw the found words on a page, once, when it is on screen or next to it
@@ -106,14 +134,14 @@
     const layer = document.createElement('div'), q = query;
     layer.className = 'hits';
     pages[i].append(layer);
-    if (!boxes.has(i)) boxes.set(i, fetch(`words/${String(i + 1).padStart(3, '0')}.json`).then(r => r.json()).then(d => d.lines.flat()));
-    const words = await boxes.get(i);
+    if (!boxes.has(i)) boxes.set(i, getJson(`words/${String(i + 1).padStart(3, '0')}.json`).then(d => d.lines.flat()));
+    let words;
+    try { words = await boxes.get(i); } catch (e) { boxes.delete(i); layer.remove(); return; }   // tried again next time the page comes near
     if (q !== query) return;   // the search changed while the boxes were on their way
     const starts = book[i].starts;
     for (const [from, to] of hits.get(i)) {
-      let k = starts.length - 1;
-      while (k > 0 && starts[k] > from) k--;   // the word the match begins in, then every word it runs into
-      for (; k < starts.length && starts[k] < to; k++) {
+      // the word the match begins in, then every word it runs into
+      for (let k = wordAt(starts, from); k < starts.length && starts[k] < to; k++) {
         const [, x, y, w, h] = words[k], hit = document.createElement('div');
         hit.className = 'hit';
         hit.style.cssText = `left:${x / 100 - 0.2}%;top:${y / 100 - 0.15}%;width:${w / 100 + 0.4}%;height:${h / 100 + 0.3}%`;
@@ -125,13 +153,13 @@
 
   const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : word.endsWith('ch') ? 'es' : 's');
   const search = () => {
-    const q = fold(sbox.value.trim()).replace(/\s+/g, ' ');
+    // (a hyphen just typed after a letter, "meta-", waits for the letter that follows it)
+    const q = fold(sbox.value.trim()).replace(/\s+/g, ' ').replace(/(\p{L})-$/u, '$1');
+    setAddress();   // also when the search comes to the same thing ("metaphysicist" after "meta-physicist"): the address shows what is typed
     if (q === query) return;
     query = q;
     hits = new Map();
     clearHits();
-    // the address carries the search as well as the page, so a link can show a word found on a page
-    history.replaceState(null, '', location.pathname + (q.length > 1 ? '?q=' + encodeURIComponent(sbox.value.trim()) : '') + location.hash);
     const on = q.length > 1;
     results.hidden = found.hidden = !on;
     contents.hidden = on;
@@ -144,10 +172,13 @@
       if (!list.length) return;
       hits.set(i, list);
       total += list.length;
-      // the words around the first place found, cut at word ends
-      const [from, to] = list[0], s = p.shown;
+      // the first place found, as the whole words it touches, with the words around them, cut at word ends
+      const k = wordAt(p.starts, list[0][0]);
+      let last = k;
+      while (last + 1 < p.starts.length && p.starts[last + 1] < list[0][1]) last++;
+      const from = p.from[k], to = p.to[last], s = p.shown;
       let a = Math.max(0, from - 40), b = Math.min(s.length, to + 70);
-      if (a > 0) a = s.indexOf(' ', a) + 1;
+      if (a > 0) a = Math.min(from, s.indexOf(' ', a) + 1);
       if (b < s.length) b = Math.max(to, s.lastIndexOf(' ', b));
       const li = document.createElement('li'), link = document.createElement('a'), n = document.createElement('span');
       const snip = document.createElement('span'), mark = document.createElement('mark');
@@ -172,8 +203,8 @@
     for (const a of results.querySelectorAll('a')) a.toggleAttribute('aria-current', current >= 0 && a.getAttribute('href') === '#' + pages[current].id);
   };
   let typing = 0;
-  sbox.addEventListener('focus', load, { once: true });
-  sbox.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => load().then(search), 120); });
+  sbox.addEventListener('focus', () => load().catch(() => {}));
+  sbox.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => load().then(search, () => {}), 120); });
   // Enter goes to the next page the search was found on, Shift+Enter to the one before, round and round
   sbox.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || !hits.size) return;
@@ -189,8 +220,7 @@
     current = i;
     if (document.activeElement !== box) box.value = numberOf(i);
     prev.disabled = i === 0; next.disabled = i === pages.length - 1;
-    // the address names the page on screen, so a copied link opens there; the front cover is just the section's address
-    history.replaceState(null, '', i === 0 ? location.pathname + location.search : '#' + pages[i].id);
+    setAddress();
     // the contents mark the last heading at or before this page
     let at = null;
     for (const l of links) { if (l.i >= 0 && l.i <= i) at = l; l.a.removeAttribute('aria-current'); }
@@ -205,8 +235,14 @@
     paintNear(i);
   };
 
-  // opening or closing the contents above moved the pages, so go to the address's page again before watching
-  if (location.hash.length > 1) { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
+  // an address that carries a search (?q=agility) opens with it made; its words go into the box now, before anything
+  // writes the address again
+  const asked = new URLSearchParams(location.search).get('q');
+  if (asked) sbox.value = asked;
+  // opening or closing the contents above moved the pages, so go to the address's page again before watching. (The
+  // fragment is compared as it stands: page ids need no decoding, and decoding a broken one, "#p2%", throws.)
+  const first = fromHash(location.hash);
+  if (first >= 0) { pages[first].scrollIntoView(); held = { i: first, y: scrollY }; }
   // the page on screen is the last one whose top is above a line 30% of the way down the window: the front cover until
   // the next page gets there, and the back cover once the book is scrolled to its end (on a phone it never reaches the line)
   // (run straight from the scroll event, which browsers already send once a frame: a few position reads each time)
@@ -217,6 +253,7 @@
     const r = pages[lo].getBoundingClientRect();
     place = { i: lo, part: (line - r.top) / r.height };   // which page is at the line, and how far down it
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) lo = pages.length - 1;
+    if (held) { if (Math.abs(scrollY - held.y) < 2) lo = held.i; else held = null; }   // see hold()
     show(lo);
   };
   addEventListener('scroll', find, { passive: true });
@@ -227,7 +264,5 @@
   addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; keepPlace(); } else find(); });
   find();
 
-  // an address that carries a search (?q=agility) opens with it made
-  const asked = new URLSearchParams(location.search).get('q');
-  if (asked) { sbox.value = asked; load().then(search); }
+  if (asked) load().then(search, () => {});
 })();

@@ -16,8 +16,8 @@ page by this address.
 
 ## Data
 
-- [search.json](https://anarchaeology.github.io/strategy-guide/search.json): the whole text, `{"pages": [[line, ...], ...]}`, one list of lines per picture in book order. Entry 0 is the front cover, entries 1 to 6 are pages i to vi, entry N + 1 is the page numbered N (7 to 256), and the last entry is the back cover. Read this rather than the pictures.
-- `words/001.json` to `words/258.json`: one picture's words with each word's box, `{"lines": [[[word, x, y, w, h], ...], ...]}`, in ten-thousandths of the page's width and height. Picture 030 is page 29.
+- [search.json](https://anarchaeology.github.io/strategy-guide/search.json): the whole text, `{"pages": [[line, ...], ...]}`, one list of lines per picture in book order. Counting from 0: entry 0 is the front cover, entries 1 to 6 are pages i to vi, entry N is the page numbered N (7 to 256), and entry 257, the last, is the back cover. Read this rather than the pictures.
+- `words/001.json` to `words/258.json`: one picture's words with each word's box, `{"lines": [[[word, x, y, w, h], ...], ...]}`, in ten-thousandths of the page's width and height. The files count from 1, so picture 030 is page 29 (entry 29 of search.json).
 - `pages/001.jpg` to `pages/258.jpg`: the pictures, 200 DPI greyscale, the two covers in colour.
 - The book's table of contents, with the page each heading is on, is the list `#contents` in the page itself.
 
