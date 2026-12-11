@@ -4,7 +4,7 @@ The Strategy Guide section of [Anarchaeology](https://anarchaeology.github.io/):
 strategy guide from 2001 (Chris W. McCubbin, ISBN 0-7821-2993-5), read as page pictures and searched.
 
 - `index.html` and `search.json` are written by `python tools/build.py` from the pictures in `pages/`, the words in
-  `words/` and the contents list kept in that script. Don't edit them by hand.
+  `words/` and the contents list in `tools/contents.py`. Don't edit them by hand.
 - `guide.css` and `guide.js` are the look and the reader (page box, previous and next, the address following the page
   on screen, search).
 - `pages/001.jpg` to `258.jpg` are the scan in order, at 200 DPI: greyscale, the two covers in colour.
@@ -24,6 +24,11 @@ The text comes from OCR, so it has mistakes: prose reads almost perfectly; in ta
 garbled and a decimal point is sometimes lost ("2.1 s" read as "21s"); words that are part of a picture (map labels)
 are mostly not read. A search finds a word or a phrase as typed, ignoring capitals, on every page, and the reader
 draws a box over each word found. Nothing is laid over the pages otherwise, and the text can't be selected.
+
+Two things are tidied when the word files are made (`tools/words.py`). Specks far shorter than a page's words are left
+out: mostly rows of dots, which OCR reads as words like "cece". And the book's own contents pages (iii to v), which read
+badly, are set right from the contents list typed by hand in `tools/contents.py`: each row gets its known words and its
+printed page number, placed where OCR found the row.
 
 ## Making it again from the original scan
 
