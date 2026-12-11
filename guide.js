@@ -208,18 +208,24 @@
     for (const a of results.querySelectorAll('a')) a.toggleAttribute('aria-current', current >= 0 && a.getAttribute('href') === '#' + pages[current].id);
   };
   let typing = 0;
+  // the search is made from the box as it stands. If the book's text can't be had, the address still follows the box,
+  // so a search cleared then is gone from the address too and a reload doesn't bring it back
+  const seek = () => load().then(search, setAddress);
+  // the cross is there while the box holds something. (A page kept from before the cross has none: browsers and the
+  // host keep the page and this script apart, each for a few minutes, so a new script can meet an old page.)
+  const cross = () => { if (clear) clear.hidden = !sbox.value; };
   sbox.addEventListener('focus', () => load().catch(() => {}));
   sbox.addEventListener('input', () => {
-    clear.hidden = !sbox.value;
+    cross();
     clearTimeout(typing);
-    typing = setTimeout(() => load().then(search, () => {}), 120);
+    typing = setTimeout(seek, 120);
   });
   // the cross empties the box at once and leaves the cursor in it, ready for the next search
-  clear.addEventListener('click', () => {
+  clear?.addEventListener('click', () => {
     sbox.value = '';
-    clear.hidden = true;
+    cross();
     clearTimeout(typing);
-    load().then(search, () => {});
+    seek();
     sbox.focus();
   });
   // Enter goes to the next page the search was found on, Shift+Enter to the one before, round and round
@@ -255,7 +261,7 @@
   // an address that carries a search (?q=agility) opens with it made; its words go into the box now, before anything
   // writes the address again
   const asked = new URLSearchParams(location.search).get('q');
-  if (asked) { sbox.value = asked; clear.hidden = false; }
+  if (asked) { sbox.value = asked; cross(); }
   // opening or closing the contents above moved the pages, so go to the address's page again before watching. (The
   // fragment is compared as it stands: page ids need no decoding, and decoding a broken one, "#p2%", throws.)
   const first = fromHash(location.hash);
@@ -281,5 +287,5 @@
   addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; keepPlace(); } else find(); });
   find();
 
-  if (asked) load().then(search, () => {});
+  if (asked) seek();
 })();
