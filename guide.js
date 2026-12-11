@@ -14,7 +14,9 @@
   // after the layout has changed under the reader (the window resized, the sidebar shown or hidden), bring back the
   // page that was on screen, at the same point down it
   const keepPlace = () => {
+    const was = held;
     if (place) { const r = pages[place.i].getBoundingClientRect(); scrollBy(0, r.top - (innerHeight * 0.3 - place.part * r.height)); }
+    if (was) held = { i: was.i, y: scrollY };   // a page gone to by name stays the page shown: the window moved, the reader didn't
     find();
   };
 
@@ -84,9 +86,11 @@
   const setAddress = () => {
     clearTimeout(addressing);
     addressing = setTimeout(() => {
-      const q = sbox.value.trim();
-      const url = location.pathname + (fold(q).length > 1 ? '?q=' + encodeURIComponent(q) : '') + (current > 0 ? '#' + pages[current].id : '');
-      try { history.replaceState(null, '', url); } catch (e) { /* the next change tries again */ }
+      // only the search and the page are set; anything else an incoming link carried after "?" stays as it came
+      const q = sbox.value.trim(), url = new URL(location.href);
+      if (fold(q).length > 1) url.searchParams.set('q', q); else url.searchParams.delete('q');
+      url.hash = current > 0 ? pages[current].id : '';
+      try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (e) { /* the next change tries again */ }
     }, 250);
   };
 
@@ -96,9 +100,10 @@
   // a place found in the text leads back to the words, and so to the boxes to draw.
   // Hyphens between letters are left out of the text and of what is searched for, so "meta-physicist" finds the word
   // however it is printed: whole, or broken over a line end ("Meta-" "Physicist"), where nothing tells a real hyphen
-  // from one the typesetter added ("apti-" "tudes"). Between digits they stay ("1-20").
-  const fold = s => s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, '-')
-    .replace(/(\p{L})-(?=\p{L})/gu, '$1');
+  // from one the typesetter added ("apti-" "tudes"). Between digits they stay ("1-20"). A long dash is a break between
+  // words, so it counts as a space: "Newland—West" is found as "newland west", "each breed—its pros" as "breed its".
+  const fold = s => s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\u2013/g, '-')
+    .replace(/\u2014/g, ' ').replace(/(\p{L})-(?=\p{L})/gu, '$1').replace(/ +/g, ' ').trim();
   let book = null, loading = null, query = '', hits = new Map();   // hits: page -> [[from, to], ...] in its text
   const boxes = new Map();                                         // page -> its words' boxes, once asked for
   const getJson = url => fetch(url).then(r => { if (!r.ok) throw new Error(url + ': ' + r.status); return r.json(); });

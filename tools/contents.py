@@ -3,8 +3,10 @@ pages are set right from (tools/words.py).
 """
 
 # The book's own table of contents (pages iii to v), each line with the page its heading is on. Depth 0 is a section,
-# 1 a chapter, 2 and 3 the headings under it. Sections and chapters point at their opening pages. Two lines differ from
-# the printed list: it gives Armor as 187, and the heading is on 184; and it spells Enforcer "Enforcerer".
+# 1 a chapter, 2 and 3 the headings under it. Sections and chapters point at their opening pages. Four lines differ from
+# the printed list, which is kept as printed further down (PRINTED_TITLE, PRINTED_NUMBER): it gives Armor as 187, and
+# the heading is on 184; Monster Stats as 187, the chapter's opening page, where its text starts on 188; the Appendix
+# as 248, its first page of entries, where it opens on 247; and it spells Enforcer "Enforcerer".
 TOC = [
     (0, "Introduction", "vi"),
     (0, "Section 1: Arrival", 7),
@@ -69,7 +71,8 @@ TOC = [
 CONTENTS_PICTURES = ("004", "005", "006")
 
 # Where the printed list differs from the entries above. Its sections and chapters carry no page number, except the
-# Introduction and the Appendix, and it has its own slips: Armor's number, and the spelling of Enforcer.
+# Introduction and the Appendix; three of its numbers are other pages than the entries point at; and it has a slip in
+# the spelling of Enforcer.
 PRINTED_TITLE = {"Enforcer": "Enforcerer"}
 PRINTED_NUMBER = {"Introduction": "vi", "Appendix: Glossary": "248", "Armor": "187", "Monster Stats": "187"}
 
