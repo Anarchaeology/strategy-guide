@@ -6,6 +6,7 @@ The pictures are named by their place in the scan (001.jpg is the front cover). 
 pages after the cover are i to vi, and from there page N is picture N + 1, to 256; the last picture is the back cover.
 Links use the printed numbers (#p29, #piv, #front-cover, #back-cover), so a page reference in the book is its address.
 """
+import hashlib
 import html
 import json
 import os
@@ -15,6 +16,16 @@ from contents import TOC
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROMAN = ["i", "ii", "iii", "iv", "v", "vi"]
+
+
+def stamped(name):
+    """A file's address with a mark of its contents (guide.js?v=1a2b3c4d), so a changed file is fetched afresh.
+
+    Browsers and the host keep each file for some minutes; without the mark, a new page could come with the old
+    stylesheet or script.
+    """
+    with open(os.path.join(ROOT, name), "rb") as f:
+        return f"{name}?v={hashlib.sha256(f.read()).hexdigest()[:8]}"
 
 
 def jpeg_size(path):
@@ -95,7 +106,7 @@ page = f"""<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="{stamped('guide.css')}">
 <link rel="alternate" type="text/plain" href="llms.txt" title="For AI agents: how to read and cite the book">
 </head>
 <body>
@@ -128,7 +139,12 @@ page = f"""<!doctype html>
 <div class="wrap reader">
   <nav class="toc" id="toc" aria-label="Contents and search">
     <div class="find">
-      <input id="search" type="search" placeholder="Search the book" autocomplete="off" spellcheck="false" aria-label="Search the book">
+      <div class="field">
+        <input id="search" type="search" placeholder="Search the book" autocomplete="off" spellcheck="false" aria-label="Search the book">
+        <button id="clear" type="button" aria-label="Clear the search" title="Clear the search" hidden>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+      </div>
       <p id="found" class="found" aria-live="polite" hidden></p>
     </div>
     <ol id="results" class="results" hidden></ol>
@@ -146,7 +162,7 @@ page = f"""<!doctype html>
   <p>Anarchy Online: Sybex Official Strategies &amp; Secrets by Chris W. McCubbin, Sybex, 2001. The book is out of print and belongs to its publisher and Funcom, who can ask for its removal on <a href="https://github.com/Anarchaeology/strategy-guide">GitHub<span aria-hidden="true">&nbsp;↗</span></a>.</p>
 </footer>
 
-<script src="guide.js" defer></script>
+<script src="{stamped('guide.js')}" defer></script>
 </body>
 </html>
 """
